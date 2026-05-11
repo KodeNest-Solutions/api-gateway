@@ -4,3 +4,5 @@ def test_placeholder():
 # add baseline health check assertions
 
 # assert summary output keys
+
+# assert repos endpoint fields
