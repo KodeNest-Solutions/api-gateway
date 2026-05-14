@@ -1,7 +1,27 @@
 from pydantic import BaseModel
 
-# add standup request fields
 
-# validate activity list length
+class ActivityItem(BaseModel):
+    repo: str
+    actor: str
+    kind: str
+    title: str
+    url: str | None = None
 
-# rename temporary request aliases
+
+class StandupRequest(BaseModel):
+    activity: list[ActivityItem]
+
+
+class PersonSummary(BaseModel):
+    name: str
+    username: str
+    worked_on: list[str]
+    follow_ups: list[str] = []
+
+
+class StandupSummary(BaseModel):
+    org: str
+    repos: list[str]
+    people: list[PersonSummary]
+    caveat: str

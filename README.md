@@ -1,9 +1,20 @@
 # api-gateway
 
-- document repo list endpoint usage
+Small FastAPI gateway for the weekly GitHub standup workflow.
 
-- note integration contract for frontend
+## Run
 
-- document sample response bodies
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 
-- document blocker around payload alignment
+## Test
+
+```bash
+pytest
+```
+
+- api-gateway develop branch aligned after sprint history seeding

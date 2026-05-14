@@ -1,6 +1,15 @@
-class Settings:
-    app_name = "service"
+from pydantic import BaseModel
 
-# map team users in settings
 
-# group settings by concern
+class Settings(BaseModel):
+    org: str = "KodeNest-Solutions"
+    repos: list[str] = ["api-gateway", "frontend-v3", "data-pipeline"]
+    users: dict[str, str] = {
+        "junhyeok-park": "Junhyeok Park",
+        "venkat-r": "Venkat Reddy",
+        "ingrid-dev": "Ingrid Haugen",
+        "bich-tran-dev": "Trần Thị Bích",
+    }
+
+
+settings = Settings()
